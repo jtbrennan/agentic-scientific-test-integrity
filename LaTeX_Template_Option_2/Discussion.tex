@@ -7,8 +7,11 @@ behavioural comparisons to expose errors in patches that pass existing
 tests~\cite{wang2026solved}. The small change in mutation scores also matters.
 Although mutant detection correlates with real-fault detection in prior
 work~\cite{just2014mutants}, these scores barely distinguished our suites'
-ability to expose agent shortcuts. An input-specific substitution can remain
-inactive on the inputs used by a test suite. Evaluating planted shortcuts
+ability to expose agent shortcuts. A substitution keyed to the supplied input
+is not reached by checks using other inputs: the reachability condition of the
+RIPR model~\cite{ammann2016testing}. The mutation operators used here do not
+introduce dataset-recognition branches, so their scores do not directly
+measure detection of that shortcut class. Evaluating planted shortcuts
 alongside mutants, and checking the requested analysis on the supplied data,
 can therefore provide complementary evidence of test adequacy.
 
