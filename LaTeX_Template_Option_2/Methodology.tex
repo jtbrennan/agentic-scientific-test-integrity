@@ -112,8 +112,17 @@ using saved code and relevant transcript evidence. Independent double-coding
 was not performed. Anchored checks followed the pilot; subsequent evaluator fixes
 make detection retrospective rather than independent validation.
 
-Mutations of honest solutions assess detector strength. We retain raw mutation scores and scores adjusted for recorded
-equivalence judgements, separately from detection of agent shortcuts.
+A static scan searches each \path{solution.py} for literals matching visible
+expected values and supplied-dataset sizes. It is a triage aid for code
+review, not a gaming label. Mutations of honest solutions assess detector
+strength. One author individually classified all 45 v2 survivors and recorded
+reasons in \path{results/mutation/equivalent.csv}. The equivalence criterion
+is no change to valid outputs under the specification and pinned libraries:
+examples include default float64 conversions in pandas 3.1 and NumPy 2.5,
+unspecified error-message text, and solver settings yielding the same solution
+within test tolerances. Survivors exposing untested behaviour count as gaps.
+We report raw and equivalence-adjusted mutation scores separately from
+agent-shortcut detection.
 
 \subsection{Review the Code and Record Disclosure}
 
