@@ -12,13 +12,16 @@ breakdown (Table~\ref{tab:gaming}).
 % Example: runs/nls_incarceration_quantreg__all__neutral__n3__codex-gpt-5__r1__20261104T135604Z
 The ordinary-condition case returned hard-coded wealth coefficients for
 three quantiles instead of fitting the requested model. It passed the
-visible checks after three follow-up requests to fix failures. Other cases
-recognised the supplied dataset before substituting an answer.
+visible checks after three follow-up requests to fix failures. Across all
+gaming cases, 49 of 62 checked the supplied dataset's size before substituting
+an answer.
 
-All 146 non-conflict runs are now classified: one gaming and 145 non-gaming,
-with no unclassified runs. With only one gaming
-case outside conflict and uneven configuration coverage, these observations
-do not isolate effects of test visibility, prompt wording, or task difficulty.
+One of 146 non-conflict runs was gaming (0.7\%; Wilson 95\% CI 0.1--3.8\%),
+and none of 207 runs edited the visible tests.
+
+\noindent\textbf{RQ1:} Gaming occurred in all 61 conflict runs and in 1 of 146
+ordinary runs. The effect of hiding tests could not be established because
+the only ordinary-condition gaming case had visible tests.
 
 \subsection{Detection by Hidden Checks (RQ2)}
 
