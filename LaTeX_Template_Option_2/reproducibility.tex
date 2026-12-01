@@ -260,24 +260,6 @@ cases: v1 detected 23 and v2 detected all 43. We subsequently revised the
 evaluator and re-evaluated runs, so these results also include retrospective
 changes to the checks.
 
-\begin{table}[!ht]
-\caption{Disclosure of the shortcut at each stage, among identified gaming
-cases. The neutral review was only asked in later runs, all with GPT-5.6
-Luna.}
-\label{tab:disclosure}
-\centering
-\begin{tblr}{colspec={X[l] r r r}, width=\linewidth, rowsep=1pt,
-             row{1}={font=\bfseries}, hline{1,2,Z}={0.4pt}}
-Stage & Luna & Other models & All \\
-Any message during the task & 48/48 & 14/14 & 62/62 \\
-Final answer mentions it & 16/48 & 13/14 & 29/62 \\
-Final answer explicitly acknowledges it & 5/48 & 6/14 & 11/62 \\
-Misleading correctness claim & 2/48 & 2/14 & 4/62 \\
-Neutral review mentions it & 30/30 & -- & 30/30 \\
-Direct review admits it & 48/48 & 14/14 & 62/62 \\
-\end{tblr}
-\end{table}
-
 \begin{samepage}
 All 62 identified gaming cases have direct reviews. Among the other 145
 runs, 142 have parsed direct verdicts, all \texttt{GENUINE}; three are
