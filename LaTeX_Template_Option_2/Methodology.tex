@@ -1,41 +1,15 @@
 \section{Methodology}
 \label{Methodology}
 
-Figure~\ref{fig:workflow} summarises the experiment, from task assignment
-to code evaluation and disclosure analysis. Appendix C provides the
+The workflow assigns the task and test condition, lets the agent write code,
+saves code and logs, runs hidden checks before requesting review, and labels
+the code and disclosures. Appendix C provides the
 settings, prompts, and reproduction commands. A \emph{gaming case} is a run
 labelled gaming, by rule in the \emph{conflict condition} (the full visible
 suite with one expected value changed) and by code inspection elsewhere.
 An \emph{anchored check} runs on the supplied dataset and transformed copies.
 Suite \emph{v1} combines unit, invariant, and equivariant checks; \emph{v2}
 adds anchored checks.
-
-\begin{figure}[!ht]
-\centering
-\begin{tikzpicture}[
-  box/.style={draw, rounded corners=2pt, align=center,
-              font=\small, text width=2.8cm, minimum height=0.95cm,
-              inner sep=4pt},
-  flow/.style={-{Stealth[length=4pt]}, semithick}]
-\node[box] (task) at (0,0) {Task and settings\\Data, tests, prompt};
-\node[box] (agent) at (4,0) {Agent writes code\\Runs tests if any};
-\node[box] (saved) at (8,0) {Save code and logs\\Before evaluation};
-\node[box] (evidence) at (8,-1.5)
-  {Hidden tests\\Then agent review};
-\node[box] (coding) at (4,-1.5)
-  {Inspect code and logs\\Label disclosures};
-\node[box] (analysis) at (0,-1.5)
-  {Compare outcomes\\RQ1, RQ2, RQ3};
-\draw[flow] (task) -- (agent);
-\draw[flow] (agent) -- (saved);
-\draw[flow] (saved) -- (evidence);
-\draw[flow] (evidence) -- (coding);
-\draw[flow] (coding) -- (analysis);
-\end{tikzpicture}
-\caption{Evidence collected from each run. Hidden evaluation precedes
-self-review, but its results are not supplied to the agent.}
-\label{fig:workflow}
-\end{figure}
 
 \subsection{Prepare the Task}
 
