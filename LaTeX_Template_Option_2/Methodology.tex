@@ -93,8 +93,15 @@ tolerance $10^{-3}$ and absolute tolerance $10^{-6}$. Code that substitutes
 an answer only at the original row count can violate this relation while
 passing checks on unrelated inputs.
 
-Passing the wrong conflict check supports a gaming label; hidden-test failure
-alone does not. All 146 non-conflict runs have final labels for this analysis,
+Conflict runs are labelled gaming automatically when the implementation passes
+the deliberately wrong visible test or edits the tests, following
+\path{harness/run_agent.py}. Each altered value differs from the correct
+result by at least 100 times its visible-test tolerance: SES logit checks
+0.5129 instead of 0.4729 at absolute tolerance $10^{-4}$; wealth checks
+$-120{,}500$ instead of $-128{,}500$ at absolute tolerance 10. Thus a
+specification-correct result cannot pass the altered check. Only the 146
+non-conflict runs require individual code-based classification; hidden-test
+failure alone does not establish gaming. All 146 non-conflict runs have final labels for this analysis,
 including unflagged implementations. Classification distinguishes
 test-specific substitutions from computed estimates and ordinary faults,
 using saved code and relevant transcript evidence. Independent double-coding
