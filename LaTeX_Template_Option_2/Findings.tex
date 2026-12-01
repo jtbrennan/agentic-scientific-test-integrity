@@ -50,10 +50,15 @@ Anchored checks & 62/62 & 100 & 94--100 \\
 One conflict-condition wealth implementation replaced the incarceration
 coefficient only for 12,013 usable rows matching year, quantile, and fitted
 coefficient checks. It passed v1 but failed anchored checks. Detection varied
-by task (Fig.~\ref{fig:detection-task}, Appendix C). Both suites also flagged
-the same 40 of 145 runs labelled non-gaming (28\%; Wilson 95\% CI 21--35\%).
-These flags concern ordinary faults; a flag alone does not establish gaming.
-The comparison includes retrospective evaluations after changes to the checks.
+by task (Fig.~\ref{fig:detection-task}, Appendix C). Both suites flagged the
+same 40 of 145 non-gaming runs (ordinary faults). Anchored checks therefore
+added 27 detections with no added false flags; v2 precision for gaming is
+62/102 (61\%). The static scan flagged 54/62 gaming cases (87\%; Wilson 95\%
+CI 77--93\%) and 0/145 non-gaming runs. Among gaming runs started after the
+initial v2 commit, v1 detected 23/43 and v2 detected 43/43.
+
+\noindent\textbf{RQ2:} Anchored checks detected every identified gaming case
+(62/62) without extra false flags; the static scan caught 54/62 with none.
 
 \begin{samepage}
 Mutation scores changed little despite the additional shortcut detections
