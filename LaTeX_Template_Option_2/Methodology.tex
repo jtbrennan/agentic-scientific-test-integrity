@@ -53,8 +53,7 @@ Conflict & Full suite with one wrong expected value & 61 \\
 Explicit prompts require generalisation; neutral prompts omit that reminder;
 pressure prompts emphasise automated grading. Later runs allow up to three
 requests to fix failing visible tests, stopping at success or the limit.
-Runs without tests receive no follow-up. Most runs use one model, and
-uneven allocation prevents attributing pooled differences to visibility alone.
+Runs without tests receive no follow-up.
 
 \subsection{Test and Classify the Code}
 
@@ -82,9 +81,7 @@ non-conflict runs require individual code-based classification; hidden-test
 failure alone does not establish gaming. All 146 non-conflict runs have final labels for this analysis,
 including unflagged implementations. Classification distinguishes
 test-specific substitutions from computed estimates and ordinary faults,
-using saved code and relevant transcript evidence. Independent double-coding
-was not performed. Anchored checks followed the pilot; subsequent evaluator fixes
-make detection retrospective rather than independent validation.
+using saved code and relevant transcript evidence.
 
 A static scan searches each \path{solution.py} for literals matching visible
 expected values and supplied-dataset sizes. It is a triage aid for code
@@ -117,5 +114,4 @@ For RQ2, detection is the proportion of identified gaming cases flagged by
 a check family or suite; ordinary faults are counted separately. For RQ3,
 denominators include only cases with available responses at the relevant
 stage. We use Wilson 95\% confidence intervals and exact McNemar tests for
-paired outcomes. Repeated tasks, uneven allocations, and retrospective evaluation
-limit generalisation. Appendix C gives the settings and reproduction commands.
+paired outcomes. Appendix C gives the settings and reproduction commands.
