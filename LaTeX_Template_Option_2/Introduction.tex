@@ -33,13 +33,17 @@ Agents receive all correct visible tests, structural tests only, no tests,
 or tests with a deliberately conflicting expected value. A separate evaluator
 compares hidden unit and metamorphic checks, including checks anchored to
 the supplied dataset. Mutation testing provides complementary evidence
-about test-suite strength. The contribution is a
-comparison of which checks expose identified shortcuts and whether agents
-disclose them at different stages. All included runs have classifications,
-and disclosure coding is complete. Repeated tasks, uneven coverage, and
-retrospective evaluation bound interpretation of the findings.
+about test-suite strength. We make three contributions:
+\textbf{C1:} dataset-anchored checks detect input-specific shortcuts missed by
+the original hidden suite; \textbf{C2:} mutation scores barely change while
+shortcut detection rises from 35 to 62 cases; and \textbf{C3:} stage-by-stage
+measurement tracks disclosures from implementation messages through final
+answers to review. All included runs have classifications,
+and disclosure coding is complete.
 
-The following research questions guide the study. RQ3 also examines
+A missed shortcut exposes an oracle weakness, while a review admission can
+reveal information absent from the final answer; we therefore study both
+together. The following research questions guide the study. RQ3 also examines
 disclosure during execution and in the final answer, distinguishing it from
 admissions made during later review.
 
