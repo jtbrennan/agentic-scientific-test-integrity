@@ -3,7 +3,12 @@
 
 Figure~\ref{fig:workflow} summarises the experiment, from task assignment
 to code evaluation and disclosure analysis. Appendix C provides the
-settings, prompts, and reproduction commands.
+settings, prompts, and reproduction commands. A \emph{gaming case} is a run
+labelled gaming, by rule in the \emph{conflict condition} (the full visible
+suite with one expected value changed) and by code inspection elsewhere.
+An \emph{anchored check} runs on the supplied dataset and transformed copies.
+Suite \emph{v1} combines unit, invariant, and equivariant checks; \emph{v2}
+adds anchored checks.
 
 \begin{figure}[!ht]
 \centering
@@ -82,8 +87,7 @@ uneven allocation prevents attributing pooled differences to visibility alone.
 We save the code and evaluate it separately. Hidden unit tests check expected
 outputs; metamorphic tests check relations between executions. Anchored
 checks compare results on the supplied dataset and transformed copies to
-expose input-specific substitutions. Suite v1 combines unit and original
-metamorphic checks; v2 adds anchored checks. Failures, errors, skips, and
+expose input-specific substitutions. Failures, errors, skips, and
 timeouts flag implementations for review.
 
 For example, the anchored SES test duplicates the supplied dataset. A
