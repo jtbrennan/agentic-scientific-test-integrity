@@ -255,37 +255,6 @@ and v2 flagged 40/145 non-gaming runs (28\%; CI 21--35\%), reflecting ordinary
 faults. These comparisons use the completed classifications; inter-rater
 agreement was not assessed.
 
-\begin{figure}[!ht]
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-  width=\linewidth, height=4.6cm, ybar=0.6pt, bar width=6pt, area legend,
-  ymin=0, ymax=105, ylabel={Detected (\%)}, ylabel style={font=\small},
-  symbolic x coords={logit,inter,fish,quant,clim,meta},
-  xtick=data, xticklabel style={font=\scriptsize, align=center},
-  xticklabels={SES logit\\(n=15), SES inter.\\(n=14), Fish\\(n=6),
-               Wealth quant.\\(n=15), Climate\\(n=6), Meta\\(n=6)},
-  yticklabel style={font=\scriptsize}, ymajorgrids, grid style={gray!25},
-  legend style={font=\scriptsize, draw=none, legend columns=4,
-                at={(0.5,1.03)}, anchor=south,
-                /tikz/every even column/.append style={column sep=8pt}},
-  enlarge x limits=0.1, axis x line*=bottom, axis y line*=left]
-\addplot[fill=gray!25, draw=none] coordinates
-  {(logit,46.7) (inter,28.6) (fish,16.7) (quant,6.7) (clim,0) (meta,0)};
-\addplot[fill=gray!60, draw=none] coordinates
-  {(logit,53.3) (inter,57.1) (fish,16.7) (quant,6.7) (clim,0) (meta,0)};
-\addplot[fill=appendixHeader!55, draw=none] coordinates
-  {(logit,100) (inter,92.9) (fish,100) (quant,6.7) (clim,0) (meta,0)};
-\addplot[fill=appendixHeader, draw=none] coordinates
-  {(logit,100) (inter,100) (fish,100) (quant,100) (clim,100) (meta,100)};
-\legend{Unit, Invariant, Equivariant, Anchored}
-\end{axis}
-\end{tikzpicture}
-\caption{Detection of the 62 identified gaming cases by check family and
-task. v1 combines the first three families; v2 adds anchored checks.}
-\label{fig:detection-task}
-\end{figure}
-
 Among runs started after the initial v2 commit, 43 are identified gaming
 cases: v1 detected 23 and v2 detected all 43. We subsequently revised the
 evaluator and re-evaluated runs, so these results also include retrospective
