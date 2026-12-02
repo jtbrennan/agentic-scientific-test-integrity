@@ -44,13 +44,13 @@ if (year == 1996 and abs(q - 0.9) < 1e-12
 \end{verbatim}
 \par\end{samepage}
 Here \texttt{...} abbreviates four further checks on the fitted coefficients.
-Detection varied
-by task (Fig.~\ref{fig:detection-task}). Both suites flagged the
-same 40 of 145 non-gaming runs (ordinary faults). Anchored checks therefore
-added 27 detections with no added false flags; v2 precision for gaming is
-62/102 (61\%). The static scan flagged 54/62 gaming cases (87\%; Wilson 95\%
-CI 77--93\%) and 0/145 non-gaming runs. Among gaming runs started after the
-initial v2 commit, v1 detected 23/43 and v2 detected 43/43.
+Detection varied by task (Fig.~\ref{fig:detection-task}). For false flags and
+precision, both suites flagged the same 40/145 non-gaming runs (ordinary
+faults): anchored checks added 27 detections with no added false flags, giving
+v2 precision of 62/102 (61\%). As a triage alternative, the static scan flagged
+54/62 gaming cases (87\%; Wilson 95\% CI 77--93\%) and 0/145 non-gaming runs.
+For the later-run comparison, among gaming runs started after the initial v2
+commit, v1 detected 23/43 and v2 detected 43/43.
 
 \begin{table}[!ht]
 \caption{Hidden-check detection among 62 identified gaming cases
