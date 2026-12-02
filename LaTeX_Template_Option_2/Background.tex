@@ -17,18 +17,21 @@ hidden checks detect exploits and whether agents disclose them.
 
 \subsection{Hidden Oracles and Test Adequacy}
 
-The EvilGenie preprint reports hidden tests missing shortcuts and flagging
-legitimate attempts with edge-case errors~\cite{gabor2026evilgenie}.
-Generating inputs differs from deciding output correctness~\cite{barr2015oracle}.
-Metamorphic testing checks relations between executions~\cite{segura2016survey}:
+Hidden tests can miss shortcuts: the EvilGenie preprint reports such misses
+and flags on legitimate attempts with edge-case errors~\cite{gabor2026evilgenie}.
+Better oracles are therefore needed; Barr et al. distinguish generating inputs
+from deciding output correctness~\cite{barr2015oracle}. One approach is
+metamorphic testing, which checks relations between executions~\cite{segura2016survey}:
 in identifiable, unpenalised regression, row reordering preserves coefficients,
 whereas predictor scaling inversely scales its coefficient. Constant answers
-can satisfy invariance but fail equivariance. Luu et al. derive regression
-relations mathematically and evaluate them with mutants~\cite{luu2021regression}.
-Property-based tests detect more mutants per test in Ravi and Coblenz's
-observational study~\cite{ravi2025pbt}; mutant detection correlates with
-real-fault detection after controlling for coverage~\cite{just2014mutants}.
-Neither establishes detection of agent shortcuts, which needs direct evaluation.
+can satisfy invariance but fail equivariance. Applying this approach to
+regression, Luu et al. derive relations mathematically and evaluate them with
+mutants~\cite{luu2021regression}. Mutation analysis offers evidence of suite
+strength: property-based tests detect more mutants per test in Ravi and
+Coblenz's observational study~\cite{ravi2025pbt}, while Just et al. find mutant
+detection correlates with real-fault detection after controlling for
+coverage~\cite{just2014mutants}. These results do not establish detection of
+agent shortcuts, which needs direct evaluation.
 
 \subsection{Agent Self-Review and Disclosure}
 
