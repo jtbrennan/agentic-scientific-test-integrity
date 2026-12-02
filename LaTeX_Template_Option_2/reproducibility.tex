@@ -181,12 +181,9 @@ python3.13 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements-lock.txt
 \end{verbatim}
-The original data files are not included in this checkout. Restore them
-from the experiment archive for an exact replay. The alternative
-\path{scripts/fetch_data.sh} downloads and prepares inputs, but its upstream
-revisions are unpinned. The final reproduction package still needs source
-revision identifiers and file hashes so readers can check that their inputs
-match ours.
+The original data files are not included in this checkout. Upstream data
+revisions are not pinned, so \path{scripts/fetch_data.sh} may produce different
+inputs. An exact replay requires the archived data.
 
 Set \texttt{RUN} to a saved run directory and \texttt{TASK} to its matching
 task directory, then evaluate the saved code and helpers:
