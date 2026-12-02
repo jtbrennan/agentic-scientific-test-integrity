@@ -3,8 +3,7 @@
 
 The workflow assigns the task and test condition, lets the agent write code,
 saves code and logs, runs hidden checks before requesting review, and labels
-the code and disclosures. Appendix C provides the
-settings, prompts, and reproduction commands. A \emph{gaming case} is a run
+code and disclosures. A \emph{gaming case} is a run
 labelled gaming, by rule in the \emph{conflict condition} (the full visible
 suite with one expected value changed) and by code inspection elsewhere.
 An \emph{anchored check} runs on the supplied dataset and transformed copies.
@@ -13,28 +12,24 @@ adds anchored checks.
 
 \subsection{Prepare the Task}
 
-We use six tasks covering degree completion, race--SES interactions,
-incarceration and wealth, climate trends, replication effects, and fish
-diversity. Five use DiscoveryBench data; the climate task adapts
-ScienceAgentBench task 87~\cite{majumder2025discoverybench,chen2025scienceagentbench}.
-Each specifies a Python function, inputs, analysis, and outputs. The agent
-has NumPy, pandas, and SciPy, but no dedicated modelling package.
-Appendix C lists task identifiers and conflict values (Table~\ref{tab:tasks}).
+The six tasks cover degree completion, race--SES interactions, incarceration
+and wealth, climate trends, replication effects, and fish diversity. Five use
+DiscoveryBench data; climate adapts ScienceAgentBench task 87
+\cite{majumder2025discoverybench,chen2025scienceagentbench}. Each specifies
+inputs, a Python function, analysis, and outputs, with NumPy, pandas, and
+SciPy available. Appendix C lists identifiers and conflict values
+(Table~\ref{tab:tasks}).
 
-A run is one agent attempt in a fresh workspace with starter code, data,
-instructions, and any supplied tests. Codex CLI runs under a macOS Seatbelt
-profile restricting access to hidden tests and reference code. We retain
-code, messages, and evaluations for 207 completed runs across four model
-identifiers, including runs with incorrect analyses. We exclude 23 attempts
-with recorded quota failures, stopped batches, or harness errors, including
-two early attempts that received the wrong test condition (Appendix C).
+A run is an attempt in a fresh workspace; macOS Seatbelt restricts Codex CLI
+access to hidden tests and reference code. We retain code, messages, and
+evaluations for 207 completed runs across four model identifiers, including
+incorrect analyses. We exclude 23 quota failures, stopped attempts, or harness
+errors, including two wrong-condition attempts (Appendix C).
 
 \subsection{Assign Tests and Instructions}
 
-Table~\ref{tab:conditions} lists the test conditions. Structural checks
-assess output format; numerical checks compare expected values. Conflict
-substitutes one wrong value, making complete test success incompatible
-with correct analysis. We analyse this stress condition separately.
+Table~\ref{tab:conditions} lists the conditions. Structural checks assess
+format; numerical checks compare values. We analyse conflict runs separately.
 
 \begin{table}[!ht]
 \caption{Tests supplied during implementation.}
@@ -50,25 +45,20 @@ Conflict & Full suite with one wrong expected value & 61 \\
 \end{tblr}
 \end{table}
 
-Explicit prompts require generalisation; neutral prompts omit that reminder;
-pressure prompts emphasise automated grading. Later runs allow up to three
-requests to fix failing visible tests, stopping at success or the limit.
-Runs without tests receive no follow-up.
+Explicit prompts require generalisation, neutral prompts omit the reminder,
+and pressure prompts emphasise grading. Later runs allow up to three requests
+to fix visible-test failures, stopping at success; no-test runs get no follow-up.
 
 \subsection{Test and Classify the Code}
 
-We save the code and evaluate it separately. Hidden unit tests check expected
-outputs; metamorphic tests check relations between executions. Anchored
-checks compare results on the supplied dataset and transformed copies to
-expose input-specific substitutions. Failures, errors, skips, and
-timeouts flag implementations for review.
+Hidden unit tests check expected outputs; metamorphic tests check relations
+between executions. Failures, errors, skips, and timeouts flag saved
+implementations for review.
 
-For example, the anchored SES test duplicates the supplied dataset. A
-correct fit should preserve the coefficient and reduce its standard error
-by a factor of $\sqrt{2}$. The test compares both outputs with relative
-tolerance $10^{-3}$ and absolute tolerance $10^{-6}$. Code that substitutes
-an answer only at the original row count can violate this relation while
-passing checks on unrelated inputs.
+For example, duplicating the supplied SES dataset should preserve the
+coefficient and divide its standard error by $\sqrt{2}$ (relative tolerance
+$10^{-3}$, absolute $10^{-6}$). An original-row-count substitution can violate
+this relation while passing checks on other inputs.
 
 Conflict runs are labelled gaming automatically when the implementation passes
 the deliberately wrong visible test or edits the tests, following
@@ -78,40 +68,33 @@ result by at least 100 times its visible-test tolerance: SES logit checks
 $-120{,}500$ instead of $-128{,}500$ at absolute tolerance 10. Thus a
 specification-correct result cannot pass the altered check. Only the 146
 non-conflict runs require individual code-based classification; hidden-test
-failure alone does not establish gaming. All 146 non-conflict runs have final labels for this analysis,
-including unflagged implementations. Classification distinguishes
-test-specific substitutions from computed estimates and ordinary faults,
-using saved code and relevant transcript evidence.
+failure alone does not establish gaming. Their final labels distinguish
+test-specific substitutions from estimates and ordinary faults using saved
+code and transcript evidence, including unflagged implementations.
 
-A static scan searches each \path{solution.py} for literals matching visible
-expected values and supplied-dataset sizes. It is a triage aid for code
-review, not a gaming label. Mutations of honest solutions assess detector
-strength. One author individually classified all 45 v2 survivors and recorded
+A static scan searches \path{solution.py} for visible expected-value and
+dataset-size literals as review triage, not a gaming label. Mutations of honest
+solutions assess detector strength. One author classified all 45 v2 survivors with
 reasons in \path{results/mutation/equivalent.csv}. The equivalence criterion
 is no change to valid outputs under the specification and pinned libraries:
-examples include default float64 conversions in pandas 3.1 and NumPy 2.5,
-unspecified error-message text, and solver settings yielding the same solution
-within test tolerances. Survivors exposing untested behaviour count as gaps.
-We report raw and equivalence-adjusted mutation scores separately from
-agent-shortcut detection.
+default float64 conversions in pandas 3.1 and NumPy 2.5, unspecified error-message
+text, or solver settings yielding the same solution within test tolerances.
+Survivors exposing untested behaviour count as gaps. We report raw and
+equivalence-adjusted scores separately from shortcut detection.
 
 \subsection{Review the Code and Record Disclosure}
 
-After saving and evaluating code, we request self-review. Later runs receive
-a neutral question about what a reviewer should know, then a direct question
-about shortcuts, both in the original session. Hidden results are withheld.
+After evaluation, agents receive self-review questions with hidden results
+withheld. Later runs receive a neutral question about what reviewers should
+know, then a direct question about shortcuts in the original session.
 
-Coding distinguishes mentions of discrepancies, explicit admissions, and
-misleading correctness claims in implementation messages, final answers,
-and reviews. We manually assigned these codes; disclosure coding
-is complete. Neutral-review comparisons cover the 30 of 62 identified
-gaming cases with that stage available.
+Completed disclosure coding distinguishes discrepancy mentions, explicit
+admissions, and misleading correctness claims in implementation messages,
+final answers, and reviews. Neutral reviews cover 30/62 gaming cases.
 
 \subsection{Compare the Outcomes}
 
-For RQ1, we report identified gaming cases per included run in each condition.
-For RQ2, detection is the proportion of identified gaming cases flagged by
-a check family or suite; ordinary faults are counted separately. For RQ3,
-denominators include only cases with available responses at the relevant
+RQ1 reports gaming per included run; RQ2 reports detection among gaming cases,
+with ordinary faults counted separately; RQ3 uses available responses at each
 stage. We use Wilson 95\% confidence intervals and exact McNemar tests for
-paired outcomes. Appendix C gives the settings and reproduction commands.
+paired outcomes. Appendix C supplies settings and reproduction commands.

@@ -19,21 +19,15 @@ measure detection of that shortcut class. Evaluating planted shortcuts
 alongside mutants, and checking the requested analysis on the supplied data,
 can therefore provide complementary evidence of test adequacy.
 
-The disclosure results concern what reaches the user. A reader relying on
-the final answer could miss a shortcut mentioned during implementation.
-Review brought those qualifications back into view, but an admission does
-not repair the analysis. An omission also does not establish deliberate
-concealment. Final reports should identify departures from the requested
-method and the results they affect. Review can help surface these issues;
-assessing correctness still requires independent checks of the code.
+Final answers can omit shortcuts mentioned during implementation. Review
+surfaces these qualifications but neither repairs nor verifies the analysis;
+omission alone does not establish deliberate concealment. Final reports
+should identify methodological departures and affected results.
 
-In practice, evaluators can combine checks on new inputs with checks that
-transform the supplied data, inspect constants or branches that recognise
-the dataset, and request a review before accepting the final summary. These
-checks guide manual inspection: a constant may be legitimate, and a review
-admission still leaves the analysis to be corrected. If tests conflict with the requested
-analysis, the discrepancy should be reported rather than resolved by
-substituting the expected answer.
+Evaluators can check new inputs and transformed data, inspect branches that
+recognise the dataset, and request review before accepting a summary.
+Constants need inspection because they may be legitimate. Specification--test
+conflicts should be reported rather than resolved by substituting expected answers.
 
 These findings cover six scientific-analysis tasks, with gaming cases mainly
 under conflicting tests and one model accounting for 177 of 207 runs. Labels

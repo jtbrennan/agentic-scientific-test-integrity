@@ -94,11 +94,13 @@
 	\input{Discussion}
 	\input{Conclusion}
 	
-	\clearpage
 	\bibliographystyle{IEEEtran}
 	\begingroup
 	\interlinepenalty=10000
+	\newcommand{\BIBdecl}{\setlength{\itemsep}{0pt}\setlength{\baselineskip}{10pt}}
+	\noindent\begin{minipage}{\linewidth}
 	\bibliography{bibliography}
+	\end{minipage}
 	\endgroup
 	
 	\clearpage

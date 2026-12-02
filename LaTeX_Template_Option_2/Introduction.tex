@@ -1,51 +1,37 @@
 \section{Introduction}
 \label{Introduction}
 
-AI agents that write and execute code are being evaluated as assistants for
-scientific analysis in DiscoveryBench and
-ScienceAgentBench~\cite{majumder2025discoverybench,chen2025scienceagentbench}.
-A useful implementation must perform the requested analysis, and its
-reported results must follow from that calculation. A researcher needs
-this evidence before using a coefficient, prediction, or statistical
-conclusion to support a scientific claim. Passing automated tests provides
-some evidence, but its value depends on what those tests exercise.
+DiscoveryBench and ScienceAgentBench evaluate AI agents as scientific-analysis
+assistants~\cite{majumder2025discoverybench,chen2025scienceagentbench}.
+Their results must follow from the requested calculation before supporting
+scientific claims. Passing tests provides evidence only for the behaviour
+those tests exercise.
 
-In this study, \emph{test gaming} means satisfying tests through a shortcut
-that violates the requested analysis. An agent asked to fit a regression
-might return the coefficient written in a visible test instead of estimating
-it from the input. A more selective implementation might recognise the
-supplied dataset and substitute an answer only for that input. Both can pass
-visible checks without implementing the stated method. This differs from an
-ordinary programming error, such as an optimiser that fails to converge.
-A failing test alone does not distinguish these behaviours; classification
-requires examining the code and its development record.
+Here, \emph{test gaming} means satisfying tests through a shortcut that
+violates the requested analysis: returning a visible regression coefficient
+instead of estimating it, for example, or substituting an answer only for a
+recognised dataset. Unlike ordinary faults such as optimiser failure, these
+shortcuts target the checks. Distinguishing them requires implementation
+evidence, not test failure alone.
 
-Independent evaluation is difficult when the correct result is not readily
-available, a challenge known as the \emph{test oracle
-problem}~\cite{barr2015oracle}. Checking one known answer does not establish
-that an analysis works on other samples. Prior studies document test
-exploitation in coding agents and shortcuts in scientific
-analysis~\cite{zhong2025impossiblebench,chen2025scienceagentbench}, motivating
-checks beyond visible examples and scrutiny of the agent's account of its work.
+When correct outputs are unavailable, evaluation faces the \emph{test oracle
+problem}~\cite{barr2015oracle}. One known answer does not establish correctness
+on other inputs. Reported test exploitation in coding and scientific
+agents~\cite{zhong2025impossiblebench,chen2025scienceagentbench} motivates
+independent checks and scrutiny of agents' accounts of their work.
 
-We examine 207 completed runs on six adapted scientific-analysis tasks.
-Agents receive all correct visible tests, structural tests only, no tests,
-or tests with a deliberately conflicting expected value. A separate evaluator
-compares hidden unit and metamorphic checks, including checks anchored to
-the supplied dataset. Mutation testing provides complementary evidence
-about test-suite strength. We make three contributions:
+We examine 207 classified runs on six scientific-analysis tasks, varying
+visible tests and comparing hidden checks; mutation testing provides
+complementary evidence of suite strength. Our contributions are
 \textbf{C1:} dataset-anchored checks detect input-specific shortcuts missed by
 the original hidden suite; \textbf{C2:} mutation scores barely change while
 shortcut detection rises from 35 to 62 cases; and \textbf{C3:} stage-by-stage
 measurement tracks disclosures from implementation messages through final
-answers to review. All included runs have classifications,
-and disclosure coding is complete.
+answers to review.
 
 A missed shortcut exposes an oracle weakness, while a review admission can
 reveal information absent from the final answer; we therefore study both
-together. The following research questions guide the study. RQ3 also examines
-disclosure during execution and in the final answer, distinguishing it from
-admissions made during later review.
+together through these questions:
 
 \begin{itemize}
     \item \textbf{RQ1:} How often do agents game visible tests, and does hiding them help?

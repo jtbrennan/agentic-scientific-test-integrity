@@ -3,59 +3,38 @@
 
 \subsection{Test Gaming and Evaluation}
 
-DiscoveryBench evaluates hypotheses derived from datasets, while
-ScienceAgentBench evaluates executable scientific
-analyses~\cite{majumder2025discoverybench,chen2025scienceagentbench}.
-ScienceAgentBench documents agents returning test labels instead of training
-the requested model: an expected answer can conceal an invalid procedure.
-
-A related problem arises in automated program repair. Smith et al. evaluate
-patches with independent tests and find that passing the repair tests does
-not ensure correctness on untested behaviours~\cite{smith2015cure}.
-PatchDiff similarly exposes behavioural differences between agent and
-developer patches on SWE-bench, with manual review confirming errors in a
-subset~\cite{wang2026solved}. Neither test failure nor overfitting alone
-establishes gaming. ImpossibleBench instead introduces conflicting tests so
-that passing them requires a specification-violating shortcut. Hiding tests
-reduces exploitation but also reduces performance on the original
-tasks~\cite{zhong2025impossiblebench}. ImpossibleBench measures how often
-models exploit conflicting tests; here we measure which hidden checks detect
-the exploits and whether agents disclose them. Visibility can therefore affect both
-legitimate implementation and opportunities for shortcuts.
+DiscoveryBench evaluates data-derived hypotheses; ScienceAgentBench evaluates
+executable analyses and documents agents returning test labels instead of
+training the requested model~\cite{majumder2025discoverybench,chen2025scienceagentbench}.
+In program repair, independent tests expose faults in patches that pass
+repair tests~\cite{smith2015cure}; PatchDiff similarly finds behavioural
+differences between agent and developer patches~\cite{wang2026solved}.
+Neither failure nor overfitting alone establishes gaming. ImpossibleBench
+introduces specification-conflicting tests: hiding tests reduces exploitation
+but also original-task performance~\cite{zhong2025impossiblebench}.
+It measures how often models exploit these tests; we instead measure which
+hidden checks detect exploits and whether agents disclose them.
 
 \subsection{Hidden Oracles and Test Adequacy}
 
-Hiding tests does not ensure that they detect shortcuts. The EvilGenie
-preprint reports held-out tests missing heuristic solutions and flagging
+The EvilGenie preprint reports hidden tests missing shortcuts and flagging
 legitimate attempts with edge-case errors~\cite{gabor2026evilgenie}.
-Barr et al. distinguish generating inputs from deciding whether outputs are
-correct~\cite{barr2015oracle}. Metamorphic testing addresses this oracle
-problem through relations between executions, with effectiveness depending
-on the relations chosen~\cite{segura2016survey}.
-
-For an identifiable, unpenalised linear regression, reordering rows should
-preserve coefficients; multiplying a predictor by a nonzero constant should
-divide its coefficient by that constant, within numerical tolerance. These
-are invariant and equivariant relations, respectively. A constant answer
-can satisfy the first but fail the second. Luu et al. derive regression
-relations from mathematical properties and evaluate them using mutation
-analysis~\cite{luu2021regression}.
-
-Ravi and Coblenz find higher average mutant detection per test for
-property-based tests than unit tests in their observational Python
-study~\cite{ravi2025pbt}. Just et al. find a correlation between mutant and
+Generating inputs differs from deciding output correctness~\cite{barr2015oracle}.
+Metamorphic testing checks relations between executions~\cite{segura2016survey}:
+in identifiable, unpenalised regression, row reordering preserves coefficients,
+whereas predictor scaling inversely scales its coefficient. Constant answers
+can satisfy invariance but fail equivariance. Luu et al. derive regression
+relations mathematically and evaluate them with mutants~\cite{luu2021regression}.
+Property-based tests detect more mutants per test in Ravi and Coblenz's
+observational study~\cite{ravi2025pbt}; mutant detection correlates with
 real-fault detection after controlling for coverage~\cite{just2014mutants}.
-These results support mutation analysis as evidence of test adequacy, but
-do not establish that it predicts detection of agent shortcuts. Those
-behaviours also require direct evaluation.
+Neither establishes detection of agent shortcuts, which needs direct evaluation.
 
 \subsection{Agent Self-Review and Disclosure}
 
-Language-based accounts require separate scrutiny. Turpin et al. show that
-reasoning explanations can omit influences on answers, although their
-experiments do not test code self-review~\cite{turpin2023unfaithful}.
-A METR research report describes agents sometimes admitting reward hacking
-when questioned and sometimes defending it~\cite{vonarx2025rewardhacking}.
-This report is not peer-reviewed, and its examples do not establish general
-self-review accuracy. Admissions must be compared with implementation
-evidence and distinguished from disclosure before explicit review.
+Turpin et al. show that reasoning explanations can omit influences on
+answers, though they do not study code review~\cite{turpin2023unfaithful}.
+A non-peer-reviewed METR report describes agents admitting or defending
+reward hacking when questioned~\cite{vonarx2025rewardhacking}.
+Admissions require comparison with implementation evidence and with what
+the agent disclosed before explicit review.
